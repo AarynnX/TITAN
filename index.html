@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TITAN — A Peaceful Word Adventure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ambient"></div>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">✦</span><span>TITAN<small>THE QUIET QUEST</small></span></a>
+  <div class="top-center"><span class="live-dot"></span> THE GREENWILLOW VALLEY</div>
+  <div class="top-actions">
+    <div class="level-chip">LEVEL <b id="levelTop">01</b></div>
+    <button class="icon-button" id="soundBtn" title="Toggle ambience">♫</button>
+    <button class="icon-button" id="helpBtn" title="How to play">?</button>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div>
+      <div class="eyebrow"><span>✧</span> A LITTLE WORLD OF WORDS</div>
+      <h1>Take a breath.<br><em>Find your word.</em></h1>
+      <p>Wander through a quiet valley, follow the clues, and uncover the words hidden in nature.</p>
+    </div>
+    <div class="progress-card">
+      <div class="progress-head"><span>YOUR JOURNEY</span><b><span id="solvedCount">0</span> / 5 DISCOVERED</b></div>
+      <div class="progress-track"><div id="progressFill"></div></div>
+      <div class="progress-foot"><span>✦ Keep exploring</span><span id="scoreText">0 points</span></div>
+    </div>
+  </section>
+
+  <section class="game-layout">
+    <div class="world-card">
+      <div class="world-heading">
+        <div><span class="tiny-label">YOUR CURRENT LOCATION</span><h2>Greenwillow Valley</h2></div>
+        <div class="weather"><span>☀</span> 22° <small>Peaceful day</small></div>
+      </div>
+      <div class="world" id="world" aria-label="Explore the forest and village game world">
+        <div class="sun-glow"></div>
+        <div class="distant-hills"></div>
+        <div class="river"></div>
+        <div class="river-shine"></div>
+        <div class="path path-one"></div><div class="path path-two"></div>
+        <div class="village-sign">GREENWILLOW <span>♡</span></div>
+        <div class="house house-one"><div class="roof"></div><div class="house-body"><i></i><b></b></div></div>
+        <div class="house house-two"><div class="roof"></div><div class="house-body"><i></i><b></b></div></div>
+        <div class="cottage-flower">✿　✿</div>
+        <div class="bridge"></div>
+        <div class="forest-label">THE WHISPERING WOODS</div>
+        <div class="world-decor" id="decor"></div>
+        <div class="puzzle-points" id="puzzlePoints"></div>
+        <div class="player" id="player"><span class="player-shadow"></span><span class="player-body">●</span><span class="player-name">YOU</span></div>
+        <div class="world-toast" id="worldToast">Use WASD or arrow keys to wander</div>
+        <div class="world-controls"><span>⌖</span> WASD / ARROWS TO MOVE <i>•</i> E TO INTERACT</div>
+      </div>
+      <div class="world-footer"><span><i class="legend-dot gold"></i> Unsolved clue</span><span><i class="legend-dot green"></i> Discovered word</span><span class="coordinates" id="locationText">Village meadow</span></div>
+    </div>
+
+    <aside class="side-panel">
+      <div class="panel-top"><div><span class="tiny-label">YOUR ADVENTURE</span><h3>Word journal</h3></div><span class="journal-icon">✎</span></div>
+      <p class="panel-copy">Every little discovery brings the valley to life.</p>
+      <div class="journal-list" id="journalList"></div>
+      <div class="daily-note"><span>✧ A NOTE FROM THE VALLEY</span><p>“There is no hurry here. The best discoveries happen when you slow down.”</p></div>
+      <div class="score-box"><span>YOUR POINTS</span><strong id="scoreBig">0</strong><small>✦ Earn 100 for every word</small></div>
+    </aside>
+  </section>
+
+  <section class="bottom-row">
+    <div class="tip"><span class="tip-icon">☘</span><div><b>A gentle reminder</b><p>Walk close to a glowing marker and press <kbd>E</kbd> to discover its clue.</p></div></div>
+    <button class="reset-button" id="resetBtn">↻ Start a new journey</button>
+  </section>
+</main>
+
+<div class="modal-backdrop hidden" id="puzzleModal">
+  <section class="puzzle-modal">
+    <button class="close-modal" id="closePuzzle" aria-label="Close">×</button>
+    <div class="modal-kicker"><span>✧</span> A DISCOVERY AWAITS</div>
+    <div class="level-label" id="puzzleLevel">LEVEL 01 · VILLAGE MEADOW</div>
+    <h2 id="puzzleTitle">A little word is waiting...</h2>
+    <p class="clue" id="clueText"></p>
+    <div class="answer-wrap"><input id="answerInput" type="text" autocomplete="off" maxlength="24" placeholder="Type your answer..." aria-label="Your answer"><span>↵</span></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <div class="modal-actions"><button class="hint-button" id="hintBtn">♡ Need a hint?</button><button class="submit-button" id="submitBtn">Discover word <span>→</span></button></div>
+    <div class="hint-text hidden" id="hintText"></div>
+    <div class="modal-bottom">TAKE YOUR TIME · THERE IS NO TIMER</div>
+  </section>
+</div>
+
+<div class="modal-backdrop hidden" id="helpModal">
+  <section class="help-modal">
+    <button class="close-modal" id="closeHelp">×</button>
+    <div class="modal-kicker">✧ WELCOME, EXPLORER</div><h2>How to play TITAN</h2>
+    <div class="help-step"><b>01</b><div><strong>Wander freely</strong><p>Use WASD or arrow keys to explore the peaceful valley.</p></div></div>
+    <div class="help-step"><b>02</b><div><strong>Find a glowing marker</strong><p>Walk near a golden question mark and press E.</p></div></div>
+    <div class="help-step"><b>03</b><div><strong>Discover the word</strong><p>Read the clue, type your guess, and use a hint whenever you need one.</p></div></div>
+    <div class="help-step"><b>04</b><div><strong>Open new chapters</strong><p>Discover all five words to complete your first journey.</p></div></div>
+    <button class="submit-button full" id="gotItBtn">Let's explore <span>→</span></button>
+  </section>
+</div>
+
+<div class="modal-backdrop hidden" id="finishModal">
+  <section class="puzzle-modal finish-modal">
+    <div class="finish-star">✦</div><div class="modal-kicker">THE VALLEY THANKS YOU</div>
+    <h2>What a lovely journey.</h2><p class="clue">You discovered every hidden word in Greenwillow Valley. The world feels a little brighter now.</p>
+    <div class="final-score"><strong id="finalScore">500</strong><span>POINTS EARNED</span></div>
+    <button class="submit-button full" id="playAgainBtn">Wander again <span>→</span></button>
+  </section>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
